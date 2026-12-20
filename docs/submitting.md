@@ -80,16 +80,16 @@ name, the listing or the images.
 | Image | Size it is shown at | Largest upload | How many |
 |---|---|---|---|
 | Logo | 512x512 | 2 MB | 1 |
-| Mobile screenshot | 780x1688 | 5 MB each | up to 5 |
+| Mobile screenshot | 780x1688 | 5 MB each | at least 1, up to 5 |
 | Desktop screenshot | 1440x900 | 5 MB each | up to 5 |
 
 PNG, JPEG or WebP. Every image is re-encoded to WebP at the size above: the logo is cropped from
 the centre and screenshots from the top, so upload at that size (or the same proportions) to
 avoid losing anything.
 
-Upload at least one desktop screenshot of the demo's first screen: the weekly demo check compares
-the live demo with it, and a demo that differs by more than 15% is replaced by the screenshot on
-the site.
+Upload exactly one desktop screenshot, of the demo's first screen. The weekly demo check compares
+the live demo with a desktop screenshot (with several, it is not defined which one), and a demo
+that differs by more than 15% is replaced by the screenshot on the site.
 
 ## When an approved App is paused
 
