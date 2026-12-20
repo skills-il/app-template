@@ -32,12 +32,13 @@ ruleset:
 
 - `target` is `tag` and `enforcement` is `active`;
 - its include list contains `refs/tags/v*`, `refs/tags/*` or `~ALL`;
-- it has both rules `deletion` and `non_fast_forward`.
+- it has all three rules `deletion`, `non_fast_forward` and `update` (Restrict updates);
+- its bypass list is empty.
 
-Those two rules are the site's minimum. Add the `update` rule (Restrict updates) as well: without
-it, a tag can still be moved forward to a later commit, which pauses an approved App. Do not add
-`creation` (Restrict creations): it blocks your own next tag. Leave the bypass list empty, since
-anyone on it can move the tag.
+All of these are required. Without `update`, a tag can still be moved forward to a later commit.
+The site cannot read the bypass list, so it relies on you here: anyone on that list can move the
+tag, and a moved tag pauses an approved App. Do not add `creation` (Restrict creations): it blocks
+your own next tag.
 
 ```bash
 gh api --method POST repos/OWNER/REPO/rulesets --input - <<'EOF'
