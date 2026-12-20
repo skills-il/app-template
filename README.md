@@ -30,8 +30,10 @@ npm run test:e2e
 node <path-to-skills-il/app-checks>/tools/app-validator.cjs . --local
 ```
 
-Then turn on tag protection for your repository, tag a release, and submit it at
-agentskills.co.il/apps/submit.
+Then add a tag ruleset to your repository (GitHub's old "tag protection" setting no longer
+exists), tag a release, and submit it at agentskills.co.il/apps/submit.
+[docs/submitting.md](docs/submitting.md) lists everything the submit form checks: the ruleset, the
+listing fields, the image sizes, and when an approved App is paused.
 
 ## License
 
