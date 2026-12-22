@@ -14,6 +14,12 @@ them for someone who has never seen the code. Replace these with your own App's.
 > Add an optional tip: a percentage field that raises the total before it is split. Keep the
 > amounts in agorot, and update SPEC.md.
 
+## Keep what people enter
+
+> Read docs/storage.md. Keep the bills in Supabase behind a sign-in, or in the browser when no
+> database is connected. Create the tables on deploy, check membership in every policy, and write
+> docs/setup.md for someone who does not write code.
+
 ## Check before submitting
 
 > Run the Skills IL App validator on this repository and fix every error it reports.
