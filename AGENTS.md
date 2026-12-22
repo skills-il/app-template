@@ -30,6 +30,9 @@ automated checks before a person ever looks at it.
 - `legal_domain`: `general`, or one of the regulated domains listed under `legal_domain` in
   `docs/app-manifest.schema.json`. Choose honestly: a `general` App whose code or text reads like
   a regulated domain is flagged for review.
+- `category`: optional. The Skills IL category the submission form selects for you, such as
+  `tax-and-finance`: the last part of the category's address on agentskills.co.il. If the site has
+  no such category, you choose one in the form.
 - `data.personal`: the personal data the App asks for, as lowercase words (`name`, `email`,
   `id_number`). `data.stored_in`: `none`, `browser` or `user-database`. `docs/storage.md` helps you
   choose, and lists what an App with a database has to ship.

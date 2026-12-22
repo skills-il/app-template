@@ -35,8 +35,10 @@ Its `docs/changing.md` maps every file named below.
 3. **Row level security on every table**, with a policy on `user_id` and on `members`. Then
    `revoke` everything and `grant` only what is needed: older projects grant all of it by default,
    newer ones grant none.
-4. **A first screen that creates the owner.** The first person to open a new copy creates the
-   account, on the server, and after that it refuses. Do not count on confirmation or reset
+4. **A first screen that creates the owner, for the owner only.** A new copy is open to whoever finds
+   its address first. Ask for a setup code the person chose in Vercel (`SETUP_CODE`, required),
+   compare it on the server, and refuse everyone when it is missing. Once there is an owner, refuse
+   for good. Example: `lib/setup-code.ts` in the income log. Do not count on confirmation or reset
    emails: a new Supabase project can not send them to everyone. Say how to set a new password.
 5. **Saving that admits when it failed.** Show what was typed at once, say when it did not reach the
    database, keep it and try again. Send what changed, not the whole list, or two devices will
@@ -49,7 +51,9 @@ Its `docs/changing.md` maps every file named below.
    of little use and how to resume it.
 8. **A map for changing it**, `docs/changing.md`: where things are, how to add a table, how to run it
    locally, how to use another database. Add matching prompts to `PROMPTS.md`.
-9. **Who is responsible.** Whoever runs a copy holds the personal data in it, also under Israel's
+9. **How a copy gets a new version**, `docs/updating.md`: a copy never updates by itself. Migrations
+   that already ran are never edited.
+10. **Who is responsible.** Whoever runs a copy holds the personal data in it, also under Israel's
    Privacy Protection Law. Say so in the setup guide, and ask for as little as the App needs.
 
 ## The settings
@@ -63,6 +67,10 @@ and a required one would make the person type it.
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Anywhere |
 | `SUPABASE_SECRET_KEY` | One server file. It bypasses every policy |
 | `POSTGRES_URL_NON_POOLING` | The setup script |
+
+`SETUP_CODE` is the exception: `required: true`, because the person makes it up. Say so in its
+description. The App check fails on a setting the code reads and `APP.md` does not list, on a secret
+under a `NEXT_PUBLIC_` name, and on a table without row level security.
 
 Read each one by its full name (`process.env.NEXT_PUBLIC_SUPABASE_URL`): Next.js copies the public
 ones in at build time and does not find them any other way. `egress` stays as it is: the address
