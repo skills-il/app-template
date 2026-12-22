@@ -20,7 +20,9 @@ What you get:
 
 1. Click **Use this template** on GitHub, or clone it.
 2. `npm install`, then `NEXT_PUBLIC_DEMO_MODE=1 npm run dev`.
-3. Ask your agent to read `AGENTS.md` and build your App.
+3. Ask your agent to read `AGENTS.md` and build your App. If people should find what they saved next
+   week, start with [docs/storage.md](docs/storage.md): where to keep it, and what to ship with a
+   database.
 
 ## Before you submit
 

@@ -31,14 +31,15 @@ automated checks before a person ever looks at it.
   `docs/app-manifest.schema.json`. Choose honestly: a `general` App whose code or text reads like
   a regulated domain is flagged for review.
 - `data.personal`: the personal data the App asks for, as lowercase words (`name`, `email`,
-  `id_number`). `data.stored_in`: `none`, `browser` or `user-database`.
+  `id_number`). `data.stored_in`: `none`, `browser` or `user-database`. `docs/storage.md` helps you
+  choose, and lists what an App with a database has to ship.
 - `egress`: every host the App's code contacts, for example `api.example.com`. Any `https://`
   address written anywhere in the code counts, except `href` on a link. An address built at run
   time from variables is rejected, because nobody can review where it goes. That includes a
   substitution right before a colon, as in `${label}: ${value}`: the checks can not rule out
   that it spells an address. Write `${label} (${value})`, or put the colon in the JSX instead.
 - Optional: `deploy.env` (environment variables the App needs, with a description each),
-  `deploy.integrations` (`supabase`, `neon`, `upstash`), `agents`.
+  `deploy.integrations` (`supabase`, `neon`, `upstash`; see `docs/storage.md`), `agents`.
 
 ## MUST
 
