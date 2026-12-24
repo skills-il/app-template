@@ -1,6 +1,8 @@
 ---
 name: bill-splitter
 description: מחלקים חשבון משותף בין חברים, ורואים מי מעביר כמה למי, בכמה שפחות העברות.
+name_en: Bill Splitter
+description_en: Split a shared bill between friends and see who pays whom, in as few transfers as possible.
 license: MIT
 template: skills-il/app-template@1
 stack: nextjs
